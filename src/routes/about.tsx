@@ -17,6 +17,7 @@ import {
   Youtube,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { getAboutImageUrl } from "@/lib/about-media.functions";
 import { BrandLogoFull, BrandMark, SocialLinks } from "@/components/brand-logo";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -103,8 +104,9 @@ function useSignedImage(rawUrl: string | null | undefined) {
     const match = rawUrl.match(/about-media\/(.+)$/);
     const path = match?.[1] ?? (/^https?:\/\//i.test(rawUrl) ? null : rawUrl);
     if (!path) { setUrl(rawUrl); return; }
-    supabase.storage.from("about-media").createSignedUrl(path, 60 * 60 * 24)
-      .then(({ data }) => setUrl(data?.signedUrl ?? null));
+    getAboutImageUrl({ data: { path } })
+      .then((r) => setUrl(r.url))
+      .catch(() => setUrl(null));
   }, [rawUrl]);
   return url;
 }

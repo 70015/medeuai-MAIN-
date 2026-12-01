@@ -8,6 +8,13 @@
       "when": 1796135823589,
       "tag": "0000_harden_email_fns_super_admin_read",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796135905856,
+      "tag": "0001_restrict_about_media_payment_qr_reads",
+      "breakpoints": true
     }
   ]
 }
